@@ -28,10 +28,10 @@ export class TimelineComponent implements OnDestroy, AfterViewInit {
   timescale = input.required<Timescale>();
 
   /**
-   * Range is a computed signal that derives directly from timescale.
-   * This ensures columns always use a range consistent with the current timescale.
+   * Range is a computed signal derived from the timescale AND the current
+   * work orders, so it spans from the earliest to the latest order date.
    */
-  range = computed(() => this.timelineCalc.getVisibleRange(this.timescale()));
+  range = computed(() => this.timelineCalc.getVisibleRange(this.timescale(), this.workOrders()));
 
   workCenters = signal<WorkCenterDocument[]>([]);
   workOrders = signal<WorkOrderDocument[]>([]);

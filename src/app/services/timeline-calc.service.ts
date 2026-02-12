@@ -1,50 +1,73 @@
 import { Injectable } from '@angular/core';
 import { Timescale, TimelineRange, TimelineColumn } from '../models/timeline.model';
+import { WorkOrderDocument } from '../models/work-order.model';
 
 /**
  * Computes visible date range and header columns for the timeline.
- * Range is centered on today with buffer based on zoom.
- * Week/Month ranges are aligned to period boundaries so we get full weeks/months.
+ * Range spans from the earliest to the latest work-order date, with padding,
+ * and always includes today. Boundaries are aligned to the timescale.
  */
 @Injectable({ providedIn: 'root' })
 export class TimelineCalcService {
-  /** Get visible range centered on today. Aligns to week/month boundaries for those views. */
-  getVisibleRange(timescale: Timescale): TimelineRange {
+  /**
+   * Build a visible range that covers every order's date span.
+   * Adds padding so there is room to scroll before/after the data,
+   * and always includes today.
+   */
+  getVisibleRange(timescale: Timescale, workOrders: WorkOrderDocument[]): TimelineRange {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
+    // ── 1. Find the min start and max end across all orders ──
+    let minTime = today.getTime();
+    let maxTime = today.getTime();
+    for (const wo of workOrders) {
+      const s = new Date(wo.data.startDate).getTime();
+      const e = new Date(wo.data.endDate).getTime();
+      if (s < minTime) minTime = s;
+      if (e > maxTime) maxTime = e;
+    }
+
+    // ── 2. Add padding so the timeline doesn't start/end right at the data edges ──
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+    const padDays = timescale === 'day' ? 30 : timescale === 'week' ? 28 : 60;
+    const padMs = padDays * MS_PER_DAY;
+    const rawStart = new Date(minTime - padMs);
+    const rawEnd = new Date(maxTime + padMs);
+
+    // ── 3. Align boundaries to the timescale ──
+    let start: Date;
+    let end: Date;
+
     switch (timescale) {
       case 'day': {
-        const start = new Date(today);
-        start.setDate(start.getDate() - 14);
-        const end = new Date(today);
-        end.setDate(end.getDate() + 14);
-        return { start, end };
+        start = new Date(rawStart);
+        start.setHours(0, 0, 0, 0);
+        end = new Date(rawEnd);
+        end.setHours(0, 0, 0, 0);
+        break;
       }
       case 'week': {
-        // 26 weeks before and 26 after = 52 weeks total visible
-        const weeksBefore = 26;
-        const weeksAfter = 26;
-        const start = this.getWeekStart(new Date(today.getTime() - weeksBefore * 7 * 24 * 60 * 60 * 1000));
-        const end = new Date(start.getTime() + (weeksBefore + weeksAfter) * 7 * 24 * 60 * 60 * 1000);
-        return { start, end };
+        start = this.getWeekStart(rawStart);
+        const endWeekStart = this.getWeekStart(rawEnd);
+        end = new Date(endWeekStart.getTime() + 7 * MS_PER_DAY); // end of that week
+        break;
       }
       case 'month': {
-        // 6 months before and 6 months after = 12 months total (expand further: 12 each side = 24 months)
-        const monthsBefore = 12;
-        const monthsAfter = 12;
-        const start = new Date(today.getFullYear(), today.getMonth() - monthsBefore, 1);
-        const end = new Date(today.getFullYear(), today.getMonth() + monthsAfter + 1, 0); // last day of month
-        return { start, end };
+        start = new Date(rawStart.getFullYear(), rawStart.getMonth(), 1);
+        end = new Date(rawEnd.getFullYear(), rawEnd.getMonth() + 1, 0); // last day of month
+        break;
       }
       default: {
-        const start = new Date(today);
-        start.setDate(start.getDate() - 14);
-        const end = new Date(today);
-        end.setDate(end.getDate() + 14);
-        return { start, end };
+        start = new Date(rawStart);
+        start.setHours(0, 0, 0, 0);
+        end = new Date(rawEnd);
+        end.setHours(0, 0, 0, 0);
+        break;
       }
     }
+
+    return { start, end };
   }
 
   /** Build header columns for the current timescale. */
@@ -58,8 +81,13 @@ export class TimelineCalcService {
       while (cur.getTime() <= endTime) {
         const next = new Date(cur);
         next.setDate(next.getDate() + 1);
+        // Show month abbreviation on the 1st of each month for orientation
+        const dayNum = cur.getDate();
+        const label = dayNum === 1
+          ? cur.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+          : dayNum.toString();
         columns.push({
-          label: cur.getDate().toString(),
+          label,
           start: new Date(cur),
           end: new Date(next.getTime() - 1),
         });
