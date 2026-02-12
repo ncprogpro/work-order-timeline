@@ -24,7 +24,7 @@
                 [style.left.px]="(todayPercent() / 100) * totalTimelineWidth()"
                 aria-hidden="true"
               >
-                <span class="current-day-label">Current day</span>
+                <span class="current-day-label">{{ currentPeriodLabel() }}</span>
                 <div class="current-day-line"></div>
               </div>
             }
@@ -34,6 +34,7 @@
                 [workOrders]="workOrders()"
                 [range]="range()"
                 [totalWidth]="totalTimelineWidth()"
+                [columnWidth]="columnWidth()"
                 (emptyAreaClick)="onRowClick(wc.docId, $event)"
                 (editOrder)="editRequest.emit($event)"
                 (deleteOrder)="deleteRequest.emit($event)"

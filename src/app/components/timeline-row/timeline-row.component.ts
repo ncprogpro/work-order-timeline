@@ -20,6 +20,7 @@ export class TimelineRowComponent {
   workOrders = input.required<WorkOrderDocument[]>();
   range = input.required<TimelineRange>();
   totalWidth = input.required<number>();
+  columnWidth = input.required<number>();
 
   emptyAreaClick = output<number>();
   editOrder = output<string>();

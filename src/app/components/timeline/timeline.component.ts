@@ -51,6 +51,15 @@ export class TimelineComponent implements OnDestroy, AfterViewInit {
   columnWidth = computed(() => this.timelineCalc.getColumnWidth(this.timescale()));
   totalTimelineWidth = computed(() => this.columns().length * this.columnWidth());
 
+  currentPeriodLabel = computed(() => {
+    switch (this.timescale()) {
+      case 'day':   return 'Current day';
+      case 'week':  return 'Current week';
+      case 'month': return 'Current month';
+      default:      return 'Current day';
+    }
+  });
+
   private sub = this.workOrderService.workCenters$.subscribe((wc) =>
     this.workCenters.set(wc)
   );

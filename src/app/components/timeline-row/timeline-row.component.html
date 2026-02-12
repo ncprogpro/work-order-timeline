@@ -1,7 +1,7 @@
 <div
   class="timeline-row"
   (click)="onRowClick($event)"
-  [style.--row-width-px]="totalWidth() + 'px'"
+  [style.--col-w]="columnWidth() + 'px'"
 >
   <div class="row-content" [style.width.px]="totalWidth()">
     @for (order of rowOrders(); track order.docId) {
