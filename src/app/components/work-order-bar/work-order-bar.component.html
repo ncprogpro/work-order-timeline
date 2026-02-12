@@ -1,16 +1,28 @@
-<div class="work-order-bar" [ngClass]="statusClass" [style.left.%]="leftPercent" [style.width.%]="widthPercent"
-  (click)="$event.stopPropagation()">
+<div
+  class="work-order-bar"
+  [ngClass]="statusClass"
+  [class.menu-open]="menuOpen"
+  [style.left.%]="leftPercent"
+  [style.width.%]="widthPercent"
+  (click)="$event.stopPropagation()"
+>
   <span class="bar-label">{{ order().data.name }}</span>
   <span class="bar-status" [attr.data-status]="order().data.status">{{ statusLabel }}</span>
   <div class="bar-actions">
-    <button type="button" class="bar-menu-btn" (click)="toggleMenu($event)" aria-label="Actions">
+    <button
+      #menuBtn
+      type="button"
+      class="bar-menu-btn"
+      (click)="toggleMenu($event)"
+      aria-label="Actions"
+    >
       ⋮
     </button>
     @if (menuOpen) {
-    <div class="bar-menu-dropdown">
-      <button type="button" (click)="onEdit($event)">Edit</button>
-      <button type="button" (click)="onDelete($event)">Delete</button>
-    </div>
+      <div class="bar-menu-dropdown" [ngStyle]="dropdownStyle">
+        <button type="button" (click)="onEdit($event)">Edit</button>
+        <button type="button" (click)="onDelete($event)">Delete</button>
+      </div>
     }
   </div>
 </div>

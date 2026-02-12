@@ -1,4 +1,4 @@
-import { Component, input, output, inject, HostListener, ElementRef } from '@angular/core';
+import { Component, input, output, inject, HostListener, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { WorkOrderDocument } from '../../models/work-order.model';
 import { TimelineRange } from '../../models/timeline.model';
@@ -15,6 +15,8 @@ export class WorkOrderBarComponent {
   private timelineCalc = inject(TimelineCalcService);
   private elRef = inject(ElementRef);
 
+  @ViewChild('menuBtn', { static: false }) menuBtnRef!: ElementRef<HTMLButtonElement>;
+
   order = input.required<WorkOrderDocument>();
   range = input.required<TimelineRange>();
 
@@ -22,6 +24,7 @@ export class WorkOrderBarComponent {
   delete = output<string>();
 
   menuOpen = false;
+  dropdownStyle: { [key: string]: string } = {};
 
   @HostListener('document:click', ['$event'])
   closeMenuOnClickOutside(event: MouseEvent): void {
@@ -60,6 +63,16 @@ export class WorkOrderBarComponent {
   toggleMenu(event: Event): void {
     event.stopPropagation();
     this.menuOpen = !this.menuOpen;
+
+    if (this.menuOpen && this.menuBtnRef) {
+      const rect = this.menuBtnRef.nativeElement.getBoundingClientRect();
+      this.dropdownStyle = {
+        position: 'fixed',
+        top: `${rect.bottom + 2}px`,
+        left: `${rect.right}px`,
+        transform: 'translateX(-100%)',
+      };
+    }
   }
 
   onEdit(event: Event): void {
