@@ -115,6 +115,7 @@ export class WorkOrderPanelComponent {
 
   submit(): void {
     this.overlapError.set(null);
+    this.form.markAllAsTouched();
     this.form.updateValueAndValidity();
     if (this.form.invalid) return;
 
