@@ -1,18 +1,21 @@
-@if (range()) {
-  <div
-    class="timeline-row"
-    (click)="onRowClick($event)"
-    [style.--row-width-px]="totalWidth() + 'px'"
-  >
-    <div class="row-content" [style.width.px]="totalWidth()">
-      @for (order of rowOrders(); track order.docId) {
-        <app-work-order-bar
-          [order]="order"
-          [range]="range()!"
-          (edit)="editOrder.emit(order.docId)"
-          (delete)="deleteOrder.emit(order.docId)"
-        />
-      }
-    </div>
+<div
+  class="timeline-row"
+  (click)="onRowClick($event)"
+  [style.--row-width-px]="totalWidth() + 'px'"
+>
+  <div class="row-content" [style.width.px]="totalWidth()">
+    @for (order of rowOrders(); track order.docId) {
+      <app-work-order-bar
+        [order]="order"
+        [range]="range()"
+        (edit)="editOrder.emit(order.docId)"
+        (delete)="deleteOrder.emit(order.docId)"
+      />
+    }
+    @if (rowOrders().length === 0) {
+      <div class="row-placeholder">
+        <span class="row-placeholder-text">Click to add dates</span>
+      </div>
+    }
   </div>
-}
+</div>

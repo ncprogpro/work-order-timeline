@@ -1,9 +1,24 @@
 <div class="app">
   <header class="app-header">
-    <h1>Work Order Schedule Timeline</h1>
+    <div class="app-logo">NAOLOGIC</div>
   </header>
+  <section class="app-controls">
+    <h1 class="app-controls-title">Work Orders</h1>
+    <div class="app-controls-timescale">
+      <label for="timescale">Timescale:</label>
+      <div class="timescale-select-wrap">
+        <select id="timescale" class="timescale-select" [value]="timescale()" (change)="setTimescale($any($event.target).value)">
+          <option value="day">Day</option>
+          <option value="week">Week</option>
+          <option value="month">Month</option>
+        </select>
+        <span class="timescale-chevron" aria-hidden="true">▼</span>
+      </div>
+    </div>
+  </section>
   <main class="app-main">
     <app-timeline
+      [timescale]="timescale()"
       (createRequest)="openCreate($event)"
       (editRequest)="openEdit($event)"
       (deleteRequest)="onDelete($event)"

@@ -4,6 +4,7 @@ import { RouterOutlet } from '@angular/router';
 import { TimelineComponent } from './components/timeline/timeline.component';
 import { WorkOrderPanelComponent } from './components/work-order-panel/work-order-panel.component';
 import { WorkOrderService } from './services/work-order.service';
+import { Timescale } from './models/timeline.model';
 
 type PanelMode = 'create' | 'edit' | null;
 
@@ -16,6 +17,12 @@ type PanelMode = 'create' | 'edit' | null;
 })
 export class AppComponent {
   private workOrderService = inject(WorkOrderService);
+
+  timescale = signal<Timescale>('day');
+
+  setTimescale(ts: Timescale): void {
+    this.timescale.set(ts);
+  }
 
   panelOpen = signal<PanelMode>(null);
   createContext = signal<{ workCenterId: string; startDate: Date } | null>(null);

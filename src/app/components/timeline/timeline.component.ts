@@ -1,10 +1,14 @@
-import { Component, OnInit, OnDestroy, signal, computed, inject, output } from '@angular/core';
+import {
+  Component, OnDestroy, AfterViewInit,
+  computed, inject, input, output, effect,
+  ViewChild, ElementRef, signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { WorkOrderService } from '../../services/work-order.service';
 import { TimelineCalcService } from '../../services/timeline-calc.service';
 import { WorkCenterDocument } from '../../models/work-center.model';
 import { WorkOrderDocument } from '../../models/work-order.model';
-import { Timescale, TimelineRange } from '../../models/timeline.model';
+import { Timescale } from '../../models/timeline.model';
 import { TimelineHeaderComponent } from '../timeline-header/timeline-header.component';
 import { TimelineRowComponent } from '../timeline-row/timeline-row.component';
 
@@ -15,18 +19,25 @@ import { TimelineRowComponent } from '../timeline-row/timeline-row.component';
   templateUrl: './timeline.component.html',
   styleUrl: './timeline.component.scss',
 })
-export class TimelineComponent implements OnInit, OnDestroy {
+export class TimelineComponent implements OnDestroy, AfterViewInit {
   private workOrderService = inject(WorkOrderService);
   private timelineCalc = inject(TimelineCalcService);
 
-  timescale = signal<Timescale>('day');
-  range = signal<TimelineRange | null>(null);
+  @ViewChild('scrollEl') scrollEl!: ElementRef<HTMLElement>;
+
+  timescale = input.required<Timescale>();
+
+  /**
+   * Range is a computed signal that derives directly from timescale.
+   * This ensures columns always use a range consistent with the current timescale.
+   */
+  range = computed(() => this.timelineCalc.getVisibleRange(this.timescale()));
+
   workCenters = signal<WorkCenterDocument[]>([]);
   workOrders = signal<WorkOrderDocument[]>([]);
 
   todayPercent = computed(() => {
     const r = this.range();
-    if (!r) return null;
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     return this.timelineCalc.dateToPercent(today, r);
@@ -34,7 +45,6 @@ export class TimelineComponent implements OnInit, OnDestroy {
 
   columns = computed(() => {
     const r = this.range();
-    if (!r) return [];
     return this.timelineCalc.getColumns(r, this.timescale());
   });
 
@@ -48,22 +58,46 @@ export class TimelineComponent implements OnInit, OnDestroy {
     this.workOrders.set(wo)
   );
 
-  ngOnInit(): void {
-    this.updateRange();
+  private viewReady = false;
+
+  constructor() {
+    // Scroll to today whenever timescale changes (after the DOM updates)
+    effect(() => {
+      // Track timescale and all derived values so the effect fires after they update
+      this.timescale();
+      this.totalTimelineWidth();
+      this.todayPercent();
+      if (this.viewReady) {
+        requestAnimationFrame(() => this.scrollToToday());
+      }
+    });
+  }
+
+  ngAfterViewInit(): void {
+    this.viewReady = true;
+    requestAnimationFrame(() => this.scrollToToday());
+  }
+
+  /**
+   * Scroll the timeline so that today's date is roughly centered
+   * in the visible viewport.
+   */
+  private scrollToToday(): void {
+    const el = this.scrollEl?.nativeElement;
+    const totalW = this.totalTimelineWidth();
+    if (!el || !totalW) return;
+
+    const todayPct = this.todayPercent();
+    if (todayPct === null) return;
+
+    const todayPx = (todayPct / 100) * totalW;
+    const viewportW = el.clientWidth;
+    el.scrollLeft = todayPx - viewportW / 2;
   }
 
   ngOnDestroy(): void {
     this.sub.unsubscribe();
     this.sub2.unsubscribe();
-  }
-
-  setTimescale(ts: Timescale): void {
-    this.timescale.set(ts);
-    this.updateRange();
-  }
-
-  private updateRange(): void {
-    this.range.set(this.timelineCalc.getVisibleRange(this.timescale()));
   }
 
   /** Emitted when user clicks empty area on a row: workCenterId and suggested start date. */

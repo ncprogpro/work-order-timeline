@@ -12,7 +12,7 @@ import { TimelineCalcService } from '../../services/timeline-calc.service';
   styleUrl: './timeline-header.component.scss',
 })
 export class TimelineHeaderComponent {
-  range = input.required<TimelineRange | null>();
+  range = input.required<TimelineRange>();
   timescale = input.required<Timescale>();
   totalWidth = input.required<number>();
   columnWidth = input.required<number>();
@@ -20,9 +20,6 @@ export class TimelineHeaderComponent {
   constructor(private timelineCalc: TimelineCalcService) {}
 
   columns = computed(() => {
-    const r = this.range();
-    const ts = this.timescale();
-    if (!r) return [];
-    return this.timelineCalc.getColumns(r, ts);
+    return this.timelineCalc.getColumns(this.range(), this.timescale());
   });
 }

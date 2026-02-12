@@ -3,79 +3,108 @@ import { Timescale, TimelineRange, TimelineColumn } from '../models/timeline.mod
 
 /**
  * Computes visible date range and header columns for the timeline.
- * Range is centered on today with buffer based on zoom (e.g. ±2 weeks for day).
+ * Range is centered on today with buffer based on zoom.
+ * Week/Month ranges are aligned to period boundaries so we get full weeks/months.
  */
 @Injectable({ providedIn: 'root' })
 export class TimelineCalcService {
-  /** Get visible range centered on today. */
+  /** Get visible range centered on today. Aligns to week/month boundaries for those views. */
   getVisibleRange(timescale: Timescale): TimelineRange {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    let daysBefore: number;
-    let daysAfter: number;
+
     switch (timescale) {
-      case 'day':
-        daysBefore = 14;
-        daysAfter = 14;
-        break;
-      case 'week':
-        daysBefore = 60;
-        daysAfter = 60;
-        break;
-      case 'month':
-        daysBefore = 180;
-        daysAfter = 180;
-        break;
-      default:
-        daysBefore = 14;
-        daysAfter = 14;
+      case 'day': {
+        const start = new Date(today);
+        start.setDate(start.getDate() - 14);
+        const end = new Date(today);
+        end.setDate(end.getDate() + 14);
+        return { start, end };
+      }
+      case 'week': {
+        // 26 weeks before and 26 after = 52 weeks total visible
+        const weeksBefore = 26;
+        const weeksAfter = 26;
+        const start = this.getWeekStart(new Date(today.getTime() - weeksBefore * 7 * 24 * 60 * 60 * 1000));
+        const end = new Date(start.getTime() + (weeksBefore + weeksAfter) * 7 * 24 * 60 * 60 * 1000);
+        return { start, end };
+      }
+      case 'month': {
+        // 6 months before and 6 months after = 12 months total (expand further: 12 each side = 24 months)
+        const monthsBefore = 12;
+        const monthsAfter = 12;
+        const start = new Date(today.getFullYear(), today.getMonth() - monthsBefore, 1);
+        const end = new Date(today.getFullYear(), today.getMonth() + monthsAfter + 1, 0); // last day of month
+        return { start, end };
+      }
+      default: {
+        const start = new Date(today);
+        start.setDate(start.getDate() - 14);
+        const end = new Date(today);
+        end.setDate(end.getDate() + 14);
+        return { start, end };
+      }
     }
-    const start = new Date(today);
-    start.setDate(start.getDate() - daysBefore);
-    const end = new Date(today);
-    end.setDate(end.getDate() + daysAfter);
-    return { start, end };
   }
 
   /** Build header columns for the current timescale. */
   getColumns(range: TimelineRange, timescale: Timescale): TimelineColumn[] {
     const columns: TimelineColumn[] = [];
-    const cur = new Date(range.start);
     const endTime = range.end.getTime();
 
-    while (cur.getTime() <= endTime) {
-      const start = new Date(cur);
-      let label: string;
-      let stepDays: number;
-      if (timescale === 'day') {
-        label = start.getDate().toString();
-        stepDays = 1;
-      } else if (timescale === 'week') {
-        const weekStart = this.getWeekStart(start);
-        label = `W${this.getWeekNumber(weekStart)}`;
+    if (timescale === 'day') {
+      const cur = new Date(range.start);
+      cur.setHours(0, 0, 0, 0);
+      while (cur.getTime() <= endTime) {
+        const next = new Date(cur);
+        next.setDate(next.getDate() + 1);
         columns.push({
-          label,
-          start: new Date(weekStart),
-          end: new Date(weekStart.getTime() + 7 * 24 * 60 * 60 * 1000),
+          label: cur.getDate().toString(),
+          start: new Date(cur),
+          end: new Date(next.getTime() - 1),
         });
-        cur.setDate(cur.getDate() + 7);
-        continue;
-      } else {
-        const monthStart = new Date(start.getFullYear(), start.getMonth(), 1);
-        label = monthStart.toLocaleDateString('en-US', { month: 'short', year: '2-digit' });
-        columns.push({
-          label,
-          start: new Date(monthStart),
-          end: new Date(monthStart.getFullYear(), monthStart.getMonth() + 1, 0),
-        });
-        cur.setMonth(cur.getMonth() + 1);
-        continue;
+        cur.setDate(cur.getDate() + 1);
       }
-      const next = new Date(cur);
-      next.setDate(next.getDate() + stepDays);
-      columns.push({ label, start: new Date(cur), end: new Date(next.getTime() - 1) });
-      cur.setDate(cur.getDate() + stepDays);
+      return columns;
     }
+
+    if (timescale === 'week') {
+      let weekStart = this.getWeekStart(range.start);
+      const msPerWeek = 7 * 24 * 60 * 60 * 1000;
+      while (weekStart.getTime() <= endTime) {
+        const weekEnd = new Date(weekStart.getTime() + msPerWeek - 1);
+        columns.push({
+          label: `W${this.getWeekNumber(weekStart)}`,
+          start: new Date(weekStart),
+          end: weekEnd,
+        });
+        weekStart = new Date(weekStart.getTime() + msPerWeek);
+      }
+      return columns;
+    }
+
+    if (timescale === 'month') {
+      let y = range.start.getFullYear();
+      let m = range.start.getMonth();
+      // Ensure we start at the 1st of the month
+      let monthStart = new Date(y, m, 1);
+      while (monthStart.getTime() <= endTime) {
+        const monthEnd = new Date(y, m + 1, 0);
+        columns.push({
+          label: monthStart.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+          start: new Date(monthStart),
+          end: monthEnd,
+        });
+        m += 1;
+        if (m > 11) {
+          m = 0;
+          y += 1;
+        }
+        monthStart = new Date(y, m, 1);
+      }
+      return columns;
+    }
+
     return columns;
   }
 
@@ -123,9 +152,9 @@ export class TimelineCalcService {
       case 'day':
         return 36;
       case 'week':
-        return 80;
+        return 120;
       case 'month':
-        return 100;
+        return 90;
       default:
         return 36;
     }

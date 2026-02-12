@@ -1,16 +1,6 @@
 <div class="timeline-wrap">
   <div class="timeline-left">
-    <div class="timeline-title-row">
-      <h1 class="timeline-title">Work Orders</h1>
-      <div class="timescale-wrap">
-        <label for="timescale">Timescale:</label>
-        <select id="timescale" [value]="timescale()" (change)="setTimescale($any($event.target).value)">
-          <option value="day">Day</option>
-          <option value="week">Week</option>
-          <option value="month">Month</option>
-        </select>
-      </div>
-    </div>
+    <div class="work-center-header">Work Center</div>
     <div class="work-center-labels">
       @for (wc of workCenters(); track wc.docId) {
         <div class="work-center-label">{{ wc.data.name }}</div>
@@ -28,12 +18,15 @@
         />
         <div class="timeline-rows">
           <div class="timeline-rows-inner" [style.width.px]="totalTimelineWidth()">
-            @if (todayPercent() !== null && totalTimelineWidth() > 0) {
+            @if (totalTimelineWidth() > 0) {
               <div
-                class="current-day-line"
-                [style.left.px]="(todayPercent()! / 100) * totalTimelineWidth()"
+                class="current-day-indicator"
+                [style.left.px]="(todayPercent() / 100) * totalTimelineWidth()"
                 aria-hidden="true"
-              ></div>
+              >
+                <span class="current-day-label">Current day</span>
+                <div class="current-day-line"></div>
+              </div>
             }
             @for (wc of workCenters(); track wc.docId) {
               <app-timeline-row
