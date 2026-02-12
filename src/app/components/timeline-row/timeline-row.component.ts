@@ -34,9 +34,15 @@ export class TimelineRowComponent {
   });
 
   onRowClick(event: MouseEvent): void {
-    if (event.target !== event.currentTarget) return;
-    const el = event.currentTarget as HTMLElement;
-    const percent = (event.offsetX / el.offsetWidth) * 100;
+    // Work order bars already call stopPropagation, so if we get here
+    // the click was on empty space. Calculate percent from the row-content width.
+    const row = event.currentTarget as HTMLElement;
+    const rowContent = row.querySelector('.row-content') as HTMLElement;
+    if (!rowContent) return;
+    // Get click X relative to row-content
+    const rect = rowContent.getBoundingClientRect();
+    const clickX = event.clientX - rect.left;
+    const percent = (clickX / rowContent.offsetWidth) * 100;
     this.emptyAreaClick.emit(percent);
   }
 }

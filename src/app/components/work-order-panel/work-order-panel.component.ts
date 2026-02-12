@@ -83,7 +83,7 @@ export class WorkOrderPanelComponent {
           });
         }
       }
-    });
+    }, { allowSignalWrites: true });
   }
 
   private endAfterStartValidator(control: AbstractControl): { [key: string]: boolean } | null {

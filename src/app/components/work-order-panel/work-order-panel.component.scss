@@ -126,13 +126,3 @@
   }
 }
 
-/* ng-select overrides */
-::ng-deep .ng-select.ng-select-single .ng-select-container {
-  min-height: 38px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-}
-
-::ng-deep .ng-select.ng-select-focused .ng-select-container {
-  border-color: #2196f3;
-}

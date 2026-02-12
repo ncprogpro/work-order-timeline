@@ -25,7 +25,9 @@
           [items]="statusOptions"
           bindValue="value"
           bindLabel="label"
-          placeholder="Select status"
+          [clearable]="false"
+          [searchable]="false"
+          appendTo="body"
         >
         </ng-select>
       </div>
