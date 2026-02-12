@@ -1,0 +1,10 @@
+@if (range()) {
+  <div class="timeline-header">
+    <div class="header-spacer"></div>
+    <div class="header-columns" [style.width.px]="totalWidth()">
+      @for (col of columns(); track col.start.getTime()) {
+        <div class="header-cell" [style.width.px]="columnWidth()">{{ col.label }}</div>
+      }
+    </div>
+  </div>
+}

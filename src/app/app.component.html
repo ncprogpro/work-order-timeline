@@ -1,0 +1,20 @@
+<div class="app">
+  <header class="app-header">
+    <h1>Work Order Schedule Timeline</h1>
+  </header>
+  <main class="app-main">
+    <app-timeline
+      (createRequest)="openCreate($event)"
+      (editRequest)="openEdit($event)"
+      (deleteRequest)="onDelete($event)"
+    />
+  </main>
+  @if (panelOpen()) {
+    <app-work-order-panel
+      [mode]="panelOpen()!"
+      [createContext]="panelOpen() === 'create' ? createContext() : null"
+      [editDocId]="panelOpen() === 'edit' ? editDocId() : null"
+      (closed)="closePanel()"
+    />
+  }
+</div>

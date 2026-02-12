@@ -1,0 +1,157 @@
+import {
+  Component,
+  input,
+  output,
+  effect,
+  inject,
+  signal,
+  computed,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormBuilder, Validators, AbstractControl } from '@angular/forms';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { WorkOrderService } from '../../services/work-order.service';
+import { WorkOrderDocument } from '../../models/work-order.model';
+import { WorkOrderStatus } from '../../models/work-order.model';
+
+const STATUS_OPTIONS: { value: WorkOrderStatus; label: string }[] = [
+  { value: 'open', label: 'Open' },
+  { value: 'in-progress', label: 'In Progress' },
+  { value: 'complete', label: 'Complete' },
+  { value: 'blocked', label: 'Blocked' },
+];
+
+@Component({
+  selector: 'app-work-order-panel',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, NgSelectModule],
+  templateUrl: './work-order-panel.component.html',
+  styleUrl: './work-order-panel.component.scss',
+})
+export class WorkOrderPanelComponent {
+  private fb = inject(FormBuilder);
+  private workOrderService = inject(WorkOrderService);
+
+  /** 'create' | 'edit' */
+  mode = input<'create' | 'edit'>('create');
+  /** For create: which work center and initial start date. */
+  createContext = input<{ workCenterId: string; startDate: Date } | null>(null);
+  /** For edit: work order docId to load. */
+  editDocId = input<string | null>(null);
+
+  closed = output<void>();
+  saved = output<void>();
+
+  overlapError = signal<string | null>(null);
+
+  form = this.fb.group({
+    name: ['', Validators.required],
+    status: this.fb.nonNullable.control<WorkOrderStatus>('open', Validators.required),
+    startDate: ['', Validators.required],
+    endDate: ['', Validators.required],
+  }, { validators: this.endAfterStartValidator });
+
+  statusOptions = STATUS_OPTIONS;
+
+  isEdit = computed(() => this.mode() === 'edit');
+  title = computed(() => (this.isEdit() ? 'Work Order Details' : 'Work Order Details'));
+  submitLabel = computed(() => (this.isEdit() ? 'Save' : 'Create'));
+
+  constructor() {
+    effect(() => {
+      const ctx = this.createContext();
+      const docId = this.editDocId();
+      if (this.mode() === 'create' && ctx) {
+        this.overlapError.set(null);
+        const end = new Date(ctx.startDate);
+        end.setDate(end.getDate() + 7);
+        this.form.patchValue({
+          name: '',
+          status: 'open',
+          startDate: ctx.startDate.toISOString().slice(0, 10),
+          endDate: end.toISOString().slice(0, 10),
+        });
+      } else if (this.mode() === 'edit' && docId) {
+        this.overlapError.set(null);
+        const order = this.workOrderService.getWorkOrder(docId);
+        if (order) {
+          this.form.patchValue({
+            name: order.data.name,
+            status: order.data.status,
+            startDate: order.data.startDate,
+            endDate: order.data.endDate,
+          });
+        }
+      }
+    });
+  }
+
+  private endAfterStartValidator(control: AbstractControl): { [key: string]: boolean } | null {
+    const start = control.get('startDate')?.value as string;
+    const end = control.get('endDate')?.value as string;
+    if (!start || !end) return null;
+    if (end <= start) return { endBeforeStart: true };
+    return null;
+  }
+
+  get workCenterIdForValidation(): string | null {
+    if (this.mode() === 'create') return this.createContext()?.workCenterId ?? null;
+    const docId = this.editDocId();
+    if (!docId) return null;
+    return this.workOrderService.getWorkOrder(docId)?.data.workCenterId ?? null;
+  }
+
+  onBackdropClick(): void {
+    this.closed.emit();
+  }
+
+  onPanelClick(event: Event): void {
+    event.stopPropagation();
+  }
+
+  cancel(): void {
+    this.closed.emit();
+  }
+
+  submit(): void {
+    this.overlapError.set(null);
+    this.form.updateValueAndValidity();
+    if (this.form.invalid) return;
+
+    const v = this.form.getRawValue();
+    const startStr = v.startDate!;
+    const endStr = v.endDate!;
+    const workCenterId = this.workCenterIdForValidation;
+    if (!workCenterId) return;
+
+    const excludeDocId = this.mode() === 'edit' ? this.editDocId() ?? undefined : undefined;
+    if (this.workOrderService.hasOverlap(workCenterId, startStr, endStr, excludeDocId)) {
+      this.overlapError.set('This date range overlaps with an existing work order on the same work center.');
+      return;
+    }
+
+    if (this.mode() === 'edit') {
+      const docId = this.editDocId()!;
+      this.workOrderService.updateWorkOrder(docId, {
+        name: v.name!,
+        status: v.status,
+        startDate: startStr,
+        endDate: endStr,
+      });
+    } else {
+      this.workOrderService.addWorkOrder({
+        docId: this.workOrderService.generateDocId('wo'),
+        docType: 'workOrder',
+        data: {
+          name: v.name!,
+          workCenterId,
+          status: v.status,
+          startDate: startStr,
+          endDate: endStr,
+        },
+      });
+    }
+    this.saved.emit();
+    this.closed.emit();
+  }
+}

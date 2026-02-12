@@ -1,0 +1,16 @@
+.timeline-row {
+  min-height: 48px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  position: relative;
+
+  &:hover {
+    background: #f5f9ff;
+  }
+}
+
+.row-content {
+  position: relative;
+  height: 48px;
+  min-height: 48px;
+}

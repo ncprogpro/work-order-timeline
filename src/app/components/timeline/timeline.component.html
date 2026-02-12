@@ -1,0 +1,54 @@
+<div class="timeline-wrap">
+  <div class="timeline-left">
+    <div class="timeline-title-row">
+      <h1 class="timeline-title">Work Orders</h1>
+      <div class="timescale-wrap">
+        <label for="timescale">Timescale:</label>
+        <select id="timescale" [value]="timescale()" (change)="setTimescale($any($event.target).value)">
+          <option value="day">Day</option>
+          <option value="week">Week</option>
+          <option value="month">Month</option>
+        </select>
+      </div>
+    </div>
+    <div class="work-center-labels">
+      @for (wc of workCenters(); track wc.docId) {
+        <div class="work-center-label">{{ wc.data.name }}</div>
+      }
+    </div>
+  </div>
+  <div class="timeline-right">
+    <div class="timeline-scroll-x" #scrollEl>
+      <div class="timeline-grid" [style.width.px]="totalTimelineWidth()">
+        <app-timeline-header
+          [range]="range()"
+          [timescale]="timescale()"
+          [totalWidth]="totalTimelineWidth()"
+          [columnWidth]="columnWidth()"
+        />
+        <div class="timeline-rows">
+          <div class="timeline-rows-inner" [style.width.px]="totalTimelineWidth()">
+            @if (todayPercent() !== null && totalTimelineWidth() > 0) {
+              <div
+                class="current-day-line"
+                [style.left.px]="(todayPercent()! / 100) * totalTimelineWidth()"
+                aria-hidden="true"
+              ></div>
+            }
+            @for (wc of workCenters(); track wc.docId) {
+              <app-timeline-row
+                [workCenter]="wc"
+                [workOrders]="workOrders()"
+                [range]="range()"
+                [totalWidth]="totalTimelineWidth()"
+                (emptyAreaClick)="onRowClick(wc.docId, $event)"
+                (editOrder)="editRequest.emit($event)"
+                (deleteOrder)="deleteRequest.emit($event)"
+              />
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
