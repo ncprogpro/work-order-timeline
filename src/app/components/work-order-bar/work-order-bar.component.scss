@@ -3,53 +3,63 @@
   top: 6px;
   bottom: 6px;
   min-width: 64px;
-  border-radius: 6px;
   display: flex;
   align-items: center;
-  gap: 8px;
   padding: 0 10px;
   cursor: default;
   box-sizing: border-box;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
 
   // No overflow:hidden here — the dropdown must render outside the bar.
   // Inner .bar-label handles its own text clipping.
 
   &.status-open {
-    background: #bbdefb;
+    background: rgba(237, 238, 255, 1);
     color: #0d47a1;
+    box-shadow: 0 0 0 1px rgba(222, 224, 255, 1);
   }
 
   &.status-in-progress {
-    background: #e1bee7;
-    color: #4a148c;
+    background: rgba(237, 238, 255, 1);
+    color: rgba(62, 64, 219, 1);
+    box-shadow: 0 0 0 1px rgba(222, 224, 255, 1);
   }
 
   &.status-complete {
-    background: #c8e6c9;
-    color: #1b5e20;
+    background: rgba(248, 255, 243, 1);
+    color: rgba(8, 162, 104, 1);
+    box-shadow: 0 0 0 1px rgba(209, 250, 179, 1);
+
   }
 
   &.status-blocked {
-    background: #fff9c4;
-    color: #f57f17;
+    background: rgba(255, 252, 241, 1);
+    color: rgba(177, 54, 0, 1);
+    box-shadow: 0 0 0 1px rgba(255, 245, 207, 1);
   }
 }
 
 .bar-label {
   flex: 1 1 auto;
   min-width: 40px;
-  font-size: 0.8125rem;
-  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: rgba(3, 9, 41, 1);
+  font-family: CircularStd-Book;
+  font-size: 14px;
+  font-weight: 400;
+
 }
 
 .bar-status {
-  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 70px;
+  height: 22px;
   font-size: 0.6875rem;
-  padding: 2px 6px;
+  padding: 2px 4px;
   border-radius: 10px;
   font-weight: 500;
   white-space: nowrap;
@@ -61,15 +71,15 @@
   }
 
   .status-in-progress & {
-    background: rgba(74, 20, 140, 0.2);
+    background: rgba(214, 216, 255, 1);
   }
 
   .status-complete & {
-    background: rgba(27, 94, 32, 0.2);
+    background: rgba(225, 255, 204, 1);
   }
 
   .status-blocked & {
-    background: rgba(245, 127, 23, 0.25);
+    background: rgba(252, 238, 181, 1);
   }
 }
 
