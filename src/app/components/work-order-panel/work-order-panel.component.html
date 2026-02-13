@@ -37,9 +37,6 @@
         <div class="input-group">
           <input id="startDate" class="form-control" formControlName="startDate" placeholder="yyyy-mm-dd" ngbDatepicker
             #dpStart="ngbDatepicker" [readonly]="true" (click)="dpStart.toggle()" />
-          <button type="button" class="input-group-btn" (click)="dpStart.toggle()">
-            <span class="calendar-icon">&#128197;</span>
-          </button>
         </div>
         @if (form.get('startDate')?.invalid && form.get('startDate')?.touched) {
         <span class="field-error">Required</span>
@@ -50,9 +47,6 @@
         <div class="input-group">
           <input id="endDate" class="form-control" formControlName="endDate" placeholder="yyyy-mm-dd" ngbDatepicker
             #dpEnd="ngbDatepicker" [readonly]="true" (click)="dpEnd.toggle()" />
-          <button type="button" class="input-group-btn" (click)="dpEnd.toggle()">
-            <span class="calendar-icon">&#128197;</span>
-          </button>
         </div>
         @if (form.get('endDate')?.invalid && form.get('endDate')?.touched) {
         <span class="field-error">Required</span>
