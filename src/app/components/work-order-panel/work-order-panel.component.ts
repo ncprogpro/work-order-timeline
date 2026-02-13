@@ -129,8 +129,14 @@ export class WorkOrderPanelComponent {
     if (!workCenterId) return;
 
     const excludeDocId = this.mode() === 'edit' ? this.editDocId() ?? undefined : undefined;
-    if (this.workOrderService.hasOverlap(workCenterId, startStr, endStr, excludeDocId)) {
-      this.overlapError.set('This date range overlaps with an existing work order on the same work center.');
+    const conflicting = this.workOrderService.findOverlap(workCenterId, startStr, endStr, excludeDocId);
+    if (conflicting) {
+      const name = conflicting.data.name;
+      const from = this.formatDate(conflicting.data.startDate);
+      const to = this.formatDate(conflicting.data.endDate);
+      this.overlapError.set(
+        `This date range overlaps with "${name}" (${from} – ${to}). Please adjust your dates.`
+      );
       return;
     }
 
@@ -157,5 +163,10 @@ export class WorkOrderPanelComponent {
     }
     this.saved.emit();
     this.closed.emit();
+  }
+
+  private formatDate(iso: string): string {
+    const d = new Date(iso);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 }

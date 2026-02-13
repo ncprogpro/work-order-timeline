@@ -65,6 +65,19 @@ export class WorkOrderService {
     endDate: string,
     excludeDocId?: string
   ): boolean {
+    return !!this.findOverlap(workCenterId, startDate, endDate, excludeDocId);
+  }
+
+  /**
+   * Find the first overlapping work order on the same work center.
+   * Returns the conflicting order, or null if none.
+   */
+  findOverlap(
+    workCenterId: string,
+    startDate: string,
+    endDate: string,
+    excludeDocId?: string
+  ): WorkOrderDocument | null {
     const start = new Date(startDate).getTime();
     const end = new Date(endDate).getTime();
     for (const wo of this.workOrders) {
@@ -72,9 +85,9 @@ export class WorkOrderService {
       if (excludeDocId && wo.docId === excludeDocId) continue;
       const oStart = new Date(wo.data.startDate).getTime();
       const oEnd = new Date(wo.data.endDate).getTime();
-      if (start < oEnd && end > oStart) return true;
+      if (start < oEnd && end > oStart) return wo;
     }
-    return false;
+    return null;
   }
 
   generateDocId(prefix: string): string {
