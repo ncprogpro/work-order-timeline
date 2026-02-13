@@ -1,13 +1,14 @@
 .app {
   min-height: 100vh;
   display: flex;
+  margin-left: 100px;
+  margin-right: 100px;
   flex-direction: column;
 }
 
 .app-header {
-  padding: 12px 24px;
+  padding: 12px 0px;
   background: #fff;
-  border-bottom: 1px solid #e8e8e8;
   flex-shrink: 0;
 }
 
@@ -19,7 +20,7 @@
 }
 
 .app-controls {
-  padding: 20px 24px 16px;
+  padding: 20px 0;
   background: #fff;
   border-bottom: 1px solid #e8e8e8;
   display: flex;
@@ -31,19 +32,32 @@
 
 .app-controls-title {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #2c2c2c;
+  width: 142px;
+  height: 34px;
+  color: rgba(3, 9, 41, 1);
+  font-family: CircularStd-Medium;
+  font-size: 24px;
+  font-weight: 500;
+  font-style: medium;
 }
 
 .app-controls-timescale {
   display: flex;
   align-items: center;
-  gap: 8px;
+  box-shadow: 1px 2.5px 3px -1.5px rgba(200, 207, 233, 1);
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 1);
 
   label {
     font-size: 0.875rem;
-    color: #757575;
+    color: rgba(104, 113, 150, 1);
+    padding: 8px 16px;
+    border-radius: 5px 0px 0px 5px;
+    background-color: rgba(241, 243, 248, 0.75);
+    font-family: CircularStd-Book;
+    font-size: 13px;
+    font-weight: 400;
+    font-style: book;
   }
 }
 
@@ -51,25 +65,26 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  border-radius: 0px 5px 5px 0px;
 
   .timescale-chevron {
     position: absolute;
     right: 10px;
     pointer-events: none;
     font-size: 0.625rem;
-    color: #1565c0;
+    color: rgba(200, 207, 233, 1);
   }
 }
 
 .timescale-select {
-  font-family: inherit;
-  font-size: 0.875rem;
+  color: rgba(62, 64, 219, 1);
+  font-family: CircularStd-Medium;
+  font-size: 13px;
   font-weight: 500;
+  font-style: medium;
   padding: 8px 28px 8px 12px;
   border: none;
   border-radius: 6px;
-  background: #e3f2fd;
-  color: #1565c0;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;

@@ -15,7 +15,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: #1a1a1a;
-  background: #f5f5f5;
 }
 
 /* ─── ng-select complete styles (no dependency on theme file) ─── */
@@ -26,7 +25,7 @@ body {
   font-size: 0.875rem;
 }
 
-.ng-select.ng-select-opened > .ng-select-container {
+.ng-select.ng-select-opened>.ng-select-container {
   border-color: #2196f3;
   box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
 }
@@ -81,7 +80,7 @@ body {
   padding: 0;
 }
 
-.ng-select .ng-select-container .ng-value-container .ng-input > input {
+.ng-select .ng-select-container .ng-value-container .ng-input>input {
   box-sizing: border-box;
   background: none;
   border: 0;

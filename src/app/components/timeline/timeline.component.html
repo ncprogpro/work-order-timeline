@@ -3,42 +3,32 @@
     <div class="work-center-header">Work Center</div>
     <div class="work-center-labels">
       @for (wc of workCenters(); track wc.docId) {
-        <div class="work-center-label">{{ wc.data.name }}</div>
+      <div class="work-center-label">{{ wc.data.name }}</div>
       }
     </div>
   </div>
   <div class="timeline-right">
     <div class="timeline-scroll-x" #scrollEl>
       <div class="timeline-grid" [style.width.px]="totalTimelineWidth()">
-        <app-timeline-header
-          [range]="range()"
-          [timescale]="timescale()"
-          [totalWidth]="totalTimelineWidth()"
-          [columnWidth]="columnWidth()"
-        />
+        <app-timeline-header [range]="range()" [timescale]="timescale()" [totalWidth]="totalTimelineWidth()"
+          [columnWidth]="columnWidth()" />
         <div class="timeline-rows">
           <div class="timeline-rows-inner" [style.width.px]="totalTimelineWidth()">
             @if (totalTimelineWidth() > 0) {
-              <div
-                class="current-day-indicator"
-                [style.left.px]="(todayPercent() / 100) * totalTimelineWidth()"
-                aria-hidden="true"
-              >
-                <span class="current-day-label">{{ currentPeriodLabel() }}</span>
+            <div class="current-day-indicator-container">
+              <span class="current-day-label" [style.left.px]="(todayPercent() / 100) * totalTimelineWidth()">{{
+                currentPeriodLabel() }}</span>
+              <div class="current-day-indicator" [style.left.px]="(todayPercent() / 100) * totalTimelineWidth()"
+                aria-hidden="true">
                 <div class="current-day-line"></div>
               </div>
+            </div>
             }
             @for (wc of workCenters(); track wc.docId) {
-              <app-timeline-row
-                [workCenter]="wc"
-                [workOrders]="workOrders()"
-                [range]="range()"
-                [totalWidth]="totalTimelineWidth()"
-                [columnWidth]="columnWidth()"
-                (emptyAreaClick)="onRowClick(wc.docId, $event)"
-                (editOrder)="editRequest.emit($event)"
-                (deleteOrder)="deleteRequest.emit($event)"
-              />
+            <app-timeline-row [workCenter]="wc" [workOrders]="workOrders()" [range]="range()"
+              [totalWidth]="totalTimelineWidth()" [columnWidth]="columnWidth()"
+              (emptyAreaClick)="onRowClick(wc.docId, $event)" (editOrder)="editRequest.emit($event)"
+              (deleteOrder)="deleteRequest.emit($event)" />
             }
           </div>
         </div>
