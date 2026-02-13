@@ -101,8 +101,10 @@ export class TimelineCalcService {
       const msPerWeek = 7 * 24 * 60 * 60 * 1000;
       while (weekStart.getTime() <= endTime) {
         const weekEnd = new Date(weekStart.getTime() + msPerWeek - 1);
+        const wn = this.getWeekNumber(weekStart);
+        const yr = String(weekStart.getFullYear())
         columns.push({
-          label: `W${this.getWeekNumber(weekStart)}`,
+          label: `W${wn} ${yr}`,
           start: new Date(weekStart),
           end: weekEnd,
         });
