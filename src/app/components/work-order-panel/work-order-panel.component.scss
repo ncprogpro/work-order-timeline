@@ -57,15 +57,17 @@
 
 .panel-title {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #1a1a1a;
+  color: rgba(47, 48, 89, 1);
+  font-family: CircularStd-Medium;
+  font-size: 20px;
+  font-weight: 500;
 }
 
 .panel-subtitle {
   margin: 4px 0 0;
-  font-size: 0.8125rem;
-  color: #666;
+  color: rgba(104, 113, 150, 1);
+  font-family: CircularStd-Book;
+  font-size: 16px;
   font-weight: 400;
 }
 
@@ -91,9 +93,10 @@
 
   label {
     display: block;
-    font-size: 0.875rem;
+    color: rgba(104, 113, 150, 1);
+    font-family: CircularStd-Regular;
+    font-size: 14px;
     font-weight: 500;
-    color: #333;
     margin-bottom: 6px;
   }
 }
@@ -161,17 +164,25 @@
 }
 
 .btn {
-  padding: 8px 16px;
-  font-size: 0.875rem;
-  font-weight: 500;
   border-radius: 6px;
   cursor: pointer;
-  font-family: inherit;
   border: none;
+  text-align: center;
 
   &.btn-secondary {
-    background: #e0e0e0;
-    color: #333;
+    width: 66px;
+    height: 32px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 1),
+      0 1px 3px 0 rgba(200, 207, 233, 1);
+    border-radius: 7px;
+    background-color: rgba(255, 255, 255, 1);
+
+    color: rgba(47, 48, 89, 1);
+    font-family: CircularStd-Book;
+    font-size: 15px;
+    font-weight: 400;
+    font-style: book;
+    letter-spacing: 0.33px;
 
     &:hover {
       background: #d0d0d0;
@@ -179,8 +190,17 @@
   }
 
   &.btn-primary {
-    background: #2196f3;
-    color: #fff;
+    width: 66px;
+    height: 32px;
+    box-shadow: 0 0 0 1px rgba(86, 89, 255, 1),
+      0 1px 3px 0 rgba(200, 207, 233, 1);
+    border-radius: 7px;
+    background-color: rgba(86, 89, 255, 1);
+    color: rgba(255, 255, 255, 1);
+    font-family: CircularStd-Book;
+    font-size: 15px;
+    font-weight: 400;
+    font-style: book;
 
     &:hover {
       background: #1976d2;
