@@ -40,3 +40,17 @@
   font-size: 0.8125rem;
   color: #9e9e9e;
 }
+
+// ─── Responsive ───
+
+@media (max-width: 480px) {
+  .timeline-row {
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .row-content {
+    height: 40px;
+    min-height: 40px;
+  }
+}

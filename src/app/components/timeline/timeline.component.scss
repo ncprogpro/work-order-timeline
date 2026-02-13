@@ -119,3 +119,50 @@
   border: 2px solid rgba(212, 215, 255, 1);
   z-index: 0;
 }
+
+// ─── Responsive ───
+
+@media (max-width: 768px) {
+  .timeline-left {
+    width: 140px;
+    min-width: 140px;
+  }
+
+  .work-center-header {
+    width: auto;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+
+  .work-center-label {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+
+  .timeline-wrap {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-left {
+    width: 100px;
+    min-width: 100px;
+  }
+
+  .work-center-header {
+    font-size: 11px;
+    padding: 0 6px;
+  }
+
+  .work-center-label {
+    font-size: 11px;
+    padding: 0 6px;
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .timeline-wrap {
+    min-height: 250px;
+  }
+}

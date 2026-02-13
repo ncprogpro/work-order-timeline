@@ -130,3 +130,54 @@
   overflow: auto;
   min-height: 0;
 }
+
+// ─── Responsive ───
+
+@media (max-width: 1024px) {
+  .app {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .app-controls {
+    gap: 12px;
+  }
+
+  .app-controls-title {
+    font-size: 20px;
+    width: auto;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+
+  .app-header {
+    padding: 10px 0;
+  }
+
+  .app-controls {
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  .app-controls-title {
+    font-size: 18px;
+  }
+
+  .app-controls-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
