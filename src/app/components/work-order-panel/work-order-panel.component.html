@@ -30,6 +30,12 @@
         <label for="status">Status</label>
         <ng-select id="status" formControlName="status" [items]="statusOptions" bindValue="value" bindLabel="label"
           [clearable]="false" [searchable]="false" appendTo="body">
+          <ng-template ng-label-tmp let-item="item">
+            <span class="status-badge" [style.background]="item.bg" [style.color]="item.color">{{ item.label }}</span>
+          </ng-template>
+          <ng-template ng-option-tmp let-item="item">
+            <span class="status-badge" [style.background]="item.bg" [style.color]="item.color">{{ item.label }}</span>
+          </ng-template>
         </ng-select>
       </div>
       <div class="form-group">

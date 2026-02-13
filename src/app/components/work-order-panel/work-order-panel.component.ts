@@ -16,11 +16,11 @@ import { WorkOrderService } from '../../services/work-order.service';
 import { WorkOrderDocument } from '../../models/work-order.model';
 import { WorkOrderStatus } from '../../models/work-order.model';
 
-const STATUS_OPTIONS: { value: WorkOrderStatus; label: string }[] = [
-  { value: 'open', label: 'Open' },
-  { value: 'in-progress', label: 'In Progress' },
-  { value: 'complete', label: 'Complete' },
-  { value: 'blocked', label: 'Blocked' },
+const STATUS_OPTIONS: { value: WorkOrderStatus; label: string; bg: string; color: string }[] = [
+  { value: 'open', label: 'Open', bg: 'rgba(214, 216, 255, 1)', color: '#0d47a1' },
+  { value: 'in-progress', label: 'In Progress', bg: 'rgba(214, 216, 255, 1)', color: 'rgba(62, 64, 219, 1)' },
+  { value: 'complete', label: 'Complete', bg: 'rgba(225, 255, 204, 1)', color: 'rgba(8, 162, 104, 1)' },
+  { value: 'blocked', label: 'Blocked', bg: 'rgba(252, 238, 181, 1)', color: 'rgba(177, 54, 0, 1)' },
 ];
 
 @Component({
