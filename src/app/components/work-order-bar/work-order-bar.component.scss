@@ -139,11 +139,10 @@
 }
 
 // When the bar is too narrow, hide all content and show just the colored rectangle.
-@container (max-width: 100px) {
+@container (max-width: 60px) {
 
   .bar-label,
-  .bar-status,
-  .bar-actions {
-    display: none;
+  .bar-status {
+    display: none
   }
 }
