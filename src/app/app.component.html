@@ -8,8 +8,8 @@
       <div class="app-controls-timescale">
         <label for="timescale">Timescale</label>
         <div class="timescale-select-wrap">
-          <select id="timescale" class="timescale-select" [value]="timescale()"
-            (change)="setTimescale($any($event.target).value)">
+          <select id="timescale" class="timescale-select" [ngModel]="timescale()"
+            (ngModelChange)="setTimescale($event)">
             <option value="day">Day</option>
             <option value="week">Week</option>
             <option value="month">Month</option>
