@@ -10,6 +10,8 @@ import {
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, AbstractControl } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { NgbDatepickerModule, NgbDateAdapter } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDateStringAdapter } from '../../services/ngb-date-string-adapter';
 import { WorkOrderService } from '../../services/work-order.service';
 import { WorkOrderDocument } from '../../models/work-order.model';
 import { WorkOrderStatus } from '../../models/work-order.model';
@@ -24,7 +26,8 @@ const STATUS_OPTIONS: { value: WorkOrderStatus; label: string }[] = [
 @Component({
   selector: 'app-work-order-panel',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, NgSelectModule],
+  imports: [CommonModule, ReactiveFormsModule, NgSelectModule, NgbDatepickerModule],
+  providers: [{ provide: NgbDateAdapter, useClass: NgbDateStringAdapter }],
   templateUrl: './work-order-panel.component.html',
   styleUrl: './work-order-panel.component.scss',
 })

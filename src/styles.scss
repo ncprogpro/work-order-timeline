@@ -169,3 +169,129 @@ body {
 .ng-select .ng-spinner-loader {
   display: none;
 }
+
+/* ─── ngb-datepicker styles ─── */
+ngb-datepicker {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  background: #fff;
+  font-family: inherit;
+
+  .ngb-dp-header {
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+    padding: 6px 8px;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .ngb-dp-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: #555;
+
+      &:hover {
+        background: #e8e8e8;
+      }
+    }
+  }
+
+  .ngb-dp-navigation-select {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    justify-content: center;
+
+    select {
+      font-family: inherit;
+      font-size: 0.8125rem;
+      padding: 4px 6px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+
+      &:focus {
+        outline: none;
+        border-color: #2196f3;
+      }
+    }
+  }
+
+  .ngb-dp-weekdays {
+    border-bottom: 1px solid #eee;
+    background: #fafafa;
+  }
+
+  .ngb-dp-weekday {
+    color: #888;
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .ngb-dp-day,
+  .ngb-dp-weekday,
+  .ngb-dp-week-number {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .ngb-dp-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.8125rem;
+
+    > div {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: background 0.1s, color 0.1s;
+    }
+
+    &:hover > div:not(.bg-primary) {
+      background: #f0f4ff;
+    }
+  }
+
+  .bg-primary {
+    background: #2196f3 !important;
+    color: #fff !important;
+    border-radius: 6px;
+  }
+
+  .text-muted {
+    color: #bbb !important;
+  }
+
+  .ngb-dp-months {
+    padding: 4px;
+  }
+
+  .ngb-dp-month {
+    background: transparent;
+  }
+
+  .ngb-dp-month-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    height: 2.25rem;
+    line-height: 2.25rem;
+  }
+}
