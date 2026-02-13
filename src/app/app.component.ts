@@ -1,4 +1,4 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { TimelineComponent } from './components/timeline/timeline.component';
@@ -17,6 +17,8 @@ type PanelMode = 'create' | 'edit' | null;
 })
 export class AppComponent {
   private workOrderService = inject(WorkOrderService);
+
+  @ViewChild(TimelineComponent) timelineRef!: TimelineComponent;
 
   timescale = signal<Timescale>('day');
 
@@ -49,5 +51,9 @@ export class AppComponent {
   onDelete(docId: string): void {
     this.workOrderService.deleteWorkOrder(docId);
     if (this.editDocId() === docId) this.closePanel();
+  }
+
+  goToToday(): void {
+    this.timelineRef?.scrollToToday();
   }
 }

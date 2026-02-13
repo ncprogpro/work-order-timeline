@@ -41,6 +41,12 @@
   font-style: medium;
 }
 
+.app-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .app-controls-timescale {
   display: flex;
   align-items: center;
@@ -92,6 +98,29 @@
   &:focus {
     outline: none;
     box-shadow: 0 0 0 2px rgba(21, 101, 192, 0.25);
+  }
+}
+
+.today-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  background: rgba(241, 243, 248, 0.75);
+  color: rgba(62, 64, 219, 1);
+  font-family: CircularStd-Medium, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 1px 2.5px 3px -1.5px rgba(200, 207, 233, 1);
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: rgba(212, 215, 255, 0.5);
+  }
+
+  &:active {
+    background: rgba(212, 215, 255, 0.8);
   }
 }
 

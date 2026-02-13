@@ -91,7 +91,7 @@ export class TimelineComponent implements OnDestroy, AfterViewInit {
    * Scroll the timeline so that today's date is roughly centered
    * in the visible viewport.
    */
-  private scrollToToday(): void {
+  scrollToToday(): void {
     const el = this.scrollEl?.nativeElement;
     const totalW = this.totalTimelineWidth();
     if (!el || !totalW) return;
