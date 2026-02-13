@@ -181,6 +181,56 @@ body {
   line-height: 1.4;
 }
 
+/* ─── ngb-tooltip styles ─── */
+.tooltip {
+  position: absolute;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.tooltip-inner {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  text-align: left;
+  max-width: 260px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.tooltip .tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.bs-tooltip-top .tooltip-arrow,
+.bs-tooltip-auto[data-popper-placement^="top"] .tooltip-arrow {
+  bottom: -6px;
+
+  &::before {
+    content: '';
+    border-width: 6px 6px 0;
+    border-style: solid;
+    border-color: #1a1a2e transparent transparent;
+  }
+}
+
+.bs-tooltip-bottom .tooltip-arrow,
+.bs-tooltip-auto[data-popper-placement^="bottom"] .tooltip-arrow {
+  top: -6px;
+
+  &::before {
+    content: '';
+    border-width: 0 6px 6px;
+    border-style: solid;
+    border-color: transparent transparent #1a1a2e;
+  }
+}
+
 /* ─── ngb-datepicker styles ─── */
 ngb-datepicker {
   border: 1px solid #e0e0e0;

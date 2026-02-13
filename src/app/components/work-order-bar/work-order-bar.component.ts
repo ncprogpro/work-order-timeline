@@ -1,5 +1,6 @@
 import { Component, input, output, inject, HostListener, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { WorkOrderDocument } from '../../models/work-order.model';
 import { TimelineRange } from '../../models/timeline.model';
 import { TimelineCalcService } from '../../services/timeline-calc.service';
@@ -7,7 +8,7 @@ import { TimelineCalcService } from '../../services/timeline-calc.service';
 @Component({
   selector: 'app-work-order-bar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NgbTooltipModule],
   templateUrl: './work-order-bar.component.html',
   styleUrl: './work-order-bar.component.scss',
 })
@@ -58,6 +59,18 @@ export class WorkOrderBarComponent {
 
   get statusClass(): string {
     return 'status-' + this.order().data.status;
+  }
+
+  get tooltipText(): string {
+    const o = this.order().data;
+    const start = this.formatDate(o.startDate);
+    const end = this.formatDate(o.endDate);
+    return `${o.name}\nStatus: ${this.statusLabel}\n${start} – ${end}`;
+  }
+
+  private formatDate(iso: string): string {
+    const d = new Date(iso);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
   toggleMenu(event: Event): void {

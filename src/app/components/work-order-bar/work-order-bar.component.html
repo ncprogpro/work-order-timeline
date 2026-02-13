@@ -4,6 +4,10 @@
   [class.menu-open]="menuOpen"
   [style.left.%]="leftPercent"
   [style.width.%]="widthPercent"
+  [ngbTooltip]="tooltipText"
+  container="body"
+  placement="top"
+  [openDelay]="300"
   (click)="$event.stopPropagation()"
 >
   <span class="bar-label">{{ order().data.name }}</span>
