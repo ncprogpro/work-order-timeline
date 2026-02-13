@@ -39,22 +39,22 @@
         </ng-select>
       </div>
       <div class="form-group">
-        <label for="startDate">Start Date</label>
-        <div class="input-group">
-          <input id="startDate" class="form-control" formControlName="startDate" placeholder="yyyy-mm-dd" ngbDatepicker
-            #dpStart="ngbDatepicker" [readonly]="true" (click)="dpStart.toggle()" />
-        </div>
-        @if (form.get('startDate')?.invalid && form.get('startDate')?.touched) {
-        <span class="field-error">Required</span>
-        }
-      </div>
-      <div class="form-group">
         <label for="endDate">End Date</label>
         <div class="input-group">
           <input id="endDate" class="form-control" formControlName="endDate" placeholder="yyyy-mm-dd" ngbDatepicker
             #dpEnd="ngbDatepicker" [readonly]="true" (click)="dpEnd.toggle()" />
         </div>
         @if (form.get('endDate')?.invalid && form.get('endDate')?.touched) {
+        <span class="field-error">Required</span>
+        }
+      </div>
+      <div class="form-group">
+        <label for="startDate">Start Date</label>
+        <div class="input-group">
+          <input id="startDate" class="form-control" formControlName="startDate" placeholder="yyyy-mm-dd" ngbDatepicker
+            #dpStart="ngbDatepicker" [readonly]="true" (click)="dpStart.toggle()" />
+        </div>
+        @if (form.get('startDate')?.invalid && form.get('startDate')?.touched) {
         <span class="field-error">Required</span>
         }
       </div>
